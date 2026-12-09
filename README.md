@@ -60,8 +60,8 @@ Tested with Python 3.10, PyTorch 2.6.0 (CUDA 12.4), and MMCV 1.7.0.
 
 ```bash
 # 1. Clone the repository
-git clone <repository-url>
-cd <repository-dir>
+git clone https://github.com/Maricalce/UIS-Mamba-PP.git
+cd UIS-Mamba-PP
 
 # 2. Create environment and install dependencies
 conda create -n uis-mamba-pp python=3.10 -y
@@ -177,12 +177,12 @@ If you find this repository helpful, please cite:
   year   = {2026}
 }
 
-@inproceedings{lian2023watermask,
-  title     = {WaterMask: Instance Segmentation for Underwater Imagery},
-  author    = {Lian, S. and Li, H. and Cong, R. and Li, S. and Zhang, W. and Kwong, S.},
-  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision},
-  pages     = {1305--1315},
-  year      = {2023}
+@inproceedings{cong2025uismamba,
+  title     = {UIS-Mamba: Exploring Mamba for Underwater Instance Segmentation via Dynamic Tree Scan and Hidden State Weaken},
+  author    = {Cong, Runmin and Yu, Zongji and Fang, Hao and Sun, Haoyan and Kwong, Sam},
+  booktitle = {Proceedings of the ACM International Conference on Multimedia},
+  pages     = {343--352},
+  year      = {2025}
 }
 ```
 
