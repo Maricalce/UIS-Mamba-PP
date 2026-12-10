@@ -277,7 +277,7 @@ def main():
     os.environ.setdefault('UIS_MAMBA_PP_ROOT', REPO_ROOT)
     cfg = Config.fromfile(args.config)
     model = init_detector(cfg, args.checkpoint, device='cuda:0')
-    model.CLASSES = UIIS_CLASSES
+    model.CLASSES = tuple(cfg.data.test.get('classes', UIIS_CLASSES))
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     for path_str in args.images:
