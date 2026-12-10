@@ -11,7 +11,7 @@ All 9 pretrained checkpoints across **UIIS**, **USIS10K**, and **USIS16K** (Tiny
 
 ## Overview
 
-UIS-Mamba++ extends Tree-SSM / GrootV with two end-to-end differentiable modules tailored to underwater instance segmentation:
+UIS-Mamba++ extends UIS-Mamba with two end-to-end differentiable modules tailored to underwater instance segmentation:
 
 1. **Iterative Graph Scan (IGS)**:
    - Iteratively refines patch sampling coordinates and scales across blocks within the same stage using current-block deep features and weighted five-point deformable sampling.
