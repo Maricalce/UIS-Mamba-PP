@@ -7,24 +7,14 @@ Official implementation of **UIS-Mamba++: Iterative Graph Scan and Hidden State 
 
 All 9 pretrained checkpoints across **UIIS**, **USIS10K**, and **USIS16K** (Tiny, Small, and Base backbones) are available on Hugging Face: https://huggingface.co/Maricalce/UIS-Mamba-PP.
 
-![UIS-Mamba++ Framework](Framework.png)
+![UIS-Mamba++ Framework](assets/Framework.png)
 
 ## Overview
 
 UIS-Mamba++ extends UIS-Mamba with two end-to-end differentiable modules tailored to underwater instance segmentation:
 
-1. **Iterative Graph Scan (IGS)**:
-   - Iteratively refines patch sampling coordinates and scales across blocks within the same stage using current-block deep features and weighted five-point deformable sampling.
-   - Constructs an 8-connected deformed graph with centered spatial-semantic edge costs, smooth EMA edge-cost inheritance across consecutive blocks, padding-token isolation, and Minimum Spanning Tree (MST) pruning.
-2. **Hidden State Modulation (HSM)**:
-   - Routes each patch into background, instance boundary, or instance interior using a differentiable graph-conditioned soft router over normalized features and MST structural descriptors $[d_i, c_i, \sigma_i^2]$, with gradients flowing back to $\alpha$ and the EMA inheritance factor.
-   - Applies pre-scan scalar modulation $\phi_{\text{in}}$ to state injection and post-normalization channel-group gating $\phi_{\text{out}}$ (16 groups) after `out_norm`, regularized by edge-aware bilateral topology smoothness $\mathcal{L}_{\text{mod}}$.
-
-![Qualitative Visualization of IGS and HSM](IGS-HSM.png)
-*Visualization of Iterative Graph Scan (IGS) spanning trees and Hidden State Modulation (HSM) responses across diverse underwater scenes.*
-
-![Learned 8-Connected Deformable MST Topology (IGS-HSM)](assets/IGS-HSM_MST.jpg)
-*Learned 8-connected deformable Minimum Spanning Tree (Stage 3, Block 9) on the same six underwater scenes: cool blue edges indicate low-cost coherent interior/background traversal, while warm red edges delineate high-cost instance boundaries.*
+1. **Iterative Graph Scan (IGS)**: Progressively refines patch sampling positions, local receptive fields, and an 8-connected minimum spanning tree across consecutive blocks within each same-scale stage. By inheriting and updating the graph topology from shallow appearance cues to deep semantics, IGS preserves instance continuity under severe underwater color distortion, scattering, and boundary blurring.
+2. **Hidden State Modulation (HSM)**: Leverages the learned graph structure to separate each scene into instance interiors, instance boundaries, and cluttered backgrounds. Through fine-grained, learnable state modulation, HSM strengthens boundary-aware feature propagation while suppressing underwater background interference.
 
 ## Model Zoo
 
@@ -57,6 +47,7 @@ ckpt_path = hf_hub_download(
 
 ```text
 .
+├── assets/                         # Framework diagram and qualitative visualization figures
 ├── configs/
 │   ├── _base_/                     # Base dataset, model, schedule, and runtime configs
 │   ├── _our_/                      # WaterMaskHead detector configs
@@ -78,9 +69,6 @@ ckpt_path = hf_hub_download(
 ├── tests/
 │   └── test_uis_mamba_pp.py        # CUDA unit tests for IGS & HSM
 ├── third-party/TreeScan/           # TreeScan CUDA extension source (MIT)
-├── assets/                         # Qualitative comparison figures (PDF & preview)
-├── Framework.png
-├── IGS-HSM.png
 ├── LICENSE
 ├── THIRD_PARTY_NOTICES.md
 └── requirements.txt
@@ -104,9 +92,6 @@ pip install -r requirements.txt
 cd third-party/TreeScan
 pip install -e . --no-build-isolation
 cd ../..
-
-# 4. Install this package in editable mode
-pip install -e . --no-build-isolation
 ```
 
 Verify the installation and CUDA kernels:
@@ -184,7 +169,7 @@ CUDA_VISIBLE_DEVICES=0 python scripts/eval.py \
 ## Visualization
 
 ![Qualitative Comparison with IGS-HSM MST](assets/Vis_with_IGSHSM_MST.jpg)
-*Qualitative comparison across underwater scenes with the corresponding Iterative Graph Scan and Hidden State Modulation (IGS-HSM) Minimum Spanning Tree visualization ([High-resolution PDF](assets/Vis_with_IGSHSM_MST.pdf)).*
+*Qualitative comparison across underwater scenes with the corresponding Iterative Graph Scan and Hidden State Modulation (IGS-HSM) Minimum Spanning Tree visualization.*
 
 ### 5-Panel IGS + HSM Visualization
 
