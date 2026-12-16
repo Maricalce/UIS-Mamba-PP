@@ -1,9 +1,10 @@
-# UIS-Mamba++
+# [TPAMI 2026] UIS-Mamba++
 
+[![TPAMI 2026](https://img.shields.io/badge/IEEE%20TPAMI-2026-b31b1b.svg)](#citation)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Pretrained%20Checkpoints-yellow)](https://huggingface.co/Maricalce/UIS-Mamba-PP)
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
-Official implementation of **UIS-Mamba++: Iterative Graph Scan and Hidden State Modulation for Robust Underwater Instance Segmentation**.
+Official implementation of **UIS-Mamba++: Iterative Graph Scan and Hidden State Modulation for Robust Underwater Instance Segmentation** (*IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)*, 2026).
 
 All 9 pretrained checkpoints across **UIIS**, **USIS10K**, and **USIS16K** (Tiny, Small, and Base backbones) are available on Hugging Face: https://huggingface.co/Maricalce/UIS-Mamba-PP.
 
@@ -197,10 +198,11 @@ CUDA_VISIBLE_DEVICES=0 python scripts/visualize_multilayer.py \
 If you find this repository helpful, please cite:
 
 ```bibtex
-@misc{yu2026uismambapp,
-  title  = {UIS-Mamba++: Iterative Graph Scan and Hidden State Modulation for Robust Underwater Instance Segmentation},
-  author = {Yu, Zongji and Fang, Hao and Chen, Zhiyang and Kwong, Sam and Cong, Runmin},
-  year   = {2026}
+@article{yu2026uismambapp,
+  title   = {UIS-Mamba++: Iterative Graph Scan and Hidden State Modulation for Robust Underwater Instance Segmentation},
+  author  = {Yu, Zongji and Fang, Hao and Chen, Zhiyang and Kwong, Sam and Cong, Runmin},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  year    = {2026}
 }
 
 @inproceedings{cong2025uismamba,
