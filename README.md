@@ -1,6 +1,6 @@
 # [TPAMI 2026] UIS-Mamba++
 
-[![TPAMI 2026](https://img.shields.io/badge/IEEE%20TPAMI-2026-b31b1b.svg)](#citation)
+[![TPAMI 2026](https://img.shields.io/badge/IEEE%20TPAMI-2026-b31b1b.svg)](https://doi.org/10.1109/TPAMI.2026.3765826)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Pretrained%20Checkpoints-yellow)](https://huggingface.co/Maricalce/UIS-Mamba-PP)
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
